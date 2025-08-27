@@ -199,7 +199,7 @@ class Evaluator:
                     all_labels = self.scores['id_labels']
 
                 assert len(all_preds) == len(all_labels)
-                correct = (all_preds == all_labels).sum().item()
+                correct = (np.array(all_preds) == np.array(all_labels)).sum().item()
                 acc = correct / len(all_labels) * 100
                 self.metrics['id_acc'] = acc
                 return acc
