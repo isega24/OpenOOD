@@ -1,0 +1,37 @@
+dataset:
+  name: timeseries_dataset
+  num_classes: 2  # Ajusta según tu dataset
+  data_dir: ./data/timeseries_base/
+  preprocessor:
+    name: timeseries
+    args:
+      normalize: true
+      window_size: 100  # Ajusta según tus necesidades
+  data_aux_preprocessor:
+    name: timeseries
+    args:
+      normalize: true
+      window_size: 100
+
+preprocessor:
+  name: timeseries
+  args:
+    normalize: true
+    window_size: 100
+
+net:
+  name: lstm_net  # Deberás implementar esta red
+  args:
+    input_size: 3  # Número de características de entrada (3 canales para nuestro dataset sintético)
+    hidden_size: 64
+    num_layers: 2
+    num_classes: 2  # Mismo que dataset.num_classes
+
+trainer:
+  name: base
+  epochs: 5
+  optimizer:
+    name: adam
+    lr: 0.001
+  criterion:
+    name: cross_entropy
