@@ -1,0 +1,15 @@
+postprocessor:
+  name: stoodx
+  k_neighbors: 500
+  k_NNs: 50
+  quantile: 0.99
+  distance: euclidean
+  feature_name: layer4
+  intraclass: true
+  whole_test: true
+  atribut: false
+  partition: train
+  postprocessor_sweep:
+    k_neighbors_list: [250, 500, 1000]
+    k_NNs_list: [20, 50, 100]
+    quantile_list: [0.95, 0.99, 0.999]
